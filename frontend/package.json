@@ -8,8 +8,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "verify:network": "node scripts/snapshot-release-gate.mjs && node scripts/verify-network.mjs",
-    "proof:report": "node scripts/snapshot-release-gate.mjs && node scripts/render-release-gate-proof.mjs",
+    "verify:network": "node scripts/verify-network.mjs",
+    "proof:report": "node scripts/render-release-gate-proof.mjs",
+    "proof:snapshot": "node scripts/snapshot-release-gate.mjs",
     "check:submission-links": "node scripts/check-submission-links.mjs",
     "proof:release-gate": "tsx scripts/release-gate-live.mts"
   },

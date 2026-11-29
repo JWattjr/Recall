@@ -1,14 +1,16 @@
 {
-  "checked_at": "2026-11-29T20:28:57.672Z",
+  "checked_at": "2026-11-29T22:10:49.863Z",
   "link_count": 14,
   "all_links_ok": true,
   "required_release_gate_explorer_contract_row": true,
+  "all_contracts_have_separate_evidence_rows": true,
+  "fields_within_limits": true,
   "field_lengths": {
     "title": 31,
     "oneLiner": 92,
     "description": 937,
     "expectedOutcome": 360,
-    "stewardResponse": 725
+    "stewardResponse": 731
   },
   "links": [
     {
@@ -60,9 +62,9 @@
       "ok": true
     },
     {
-      "url": "https://github.com/JWattjr/Recall/blob/main/contracts/release_gate.py",
+      "url": "https://github.com/JWattjr/Recall/blob/8fdbccad402cab4a66145f7949e37dd1871897e6/contracts/release_gate.py",
       "status": 200,
-      "final_url": "https://github.com/JWattjr/Recall/blob/main/contracts/release_gate.py",
+      "final_url": "https://github.com/JWattjr/Recall/blob/8fdbccad402cab4a66145f7949e37dd1871897e6/contracts/release_gate.py",
       "ok": true
     },
     {
@@ -84,9 +86,9 @@
       "ok": true
     },
     {
-      "url": "https://github.com/JWattjr/Recall/blob/main/tests/test_release_gate.py",
+      "url": "https://github.com/JWattjr/Recall/blob/8fdbccad402cab4a66145f7949e37dd1871897e6/tests/test_release_gate.py",
       "status": 200,
-      "final_url": "https://github.com/JWattjr/Recall/blob/main/tests/test_release_gate.py",
+      "final_url": "https://github.com/JWattjr/Recall/blob/8fdbccad402cab4a66145f7949e37dd1871897e6/tests/test_release_gate.py",
       "ok": true
     },
     {

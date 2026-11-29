@@ -9,7 +9,7 @@ import { TransactionHashVariant } from "genlayer-js/types";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const snapshotPath = path.join(root, "deployments", "release-gate-v1-proof.json");
-const verificationPath = path.join(root, "deployments", "release-gate-v1-network-verification.json");
+const verificationPath = path.join(root, ".data", "release-gate-v1-network-verification.json");
 const proof = JSON.parse(await fs.readFile(snapshotPath, "utf8"));
 assert.equal(proof.network.chain_id, 61999, "Network must be StudioNet 61999");
 const client = createClient({ chain: studionet });
@@ -161,6 +161,7 @@ await checked("fixture-replacement-entitlement-consumed-once", async () => {
   output.state.fixture_replacement_entitlement = actual;
 });
 
+await fs.mkdir(path.dirname(verificationPath), { recursive: true });
 await fs.writeFile(verificationPath, JSON.stringify(output, null, 2) + "\n");
 console.log(JSON.stringify({ checked_at: output.checked_at, checks: output.checks, transaction_count: output.transactions.length, failures: output.failures, verification_snapshot: path.relative(root, verificationPath) }, null, 2));
 if (output.failures.length) process.exitCode = 1;

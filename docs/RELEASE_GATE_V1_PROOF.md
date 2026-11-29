@@ -43,8 +43,8 @@ On the separately deployed deterministic fixture, an explicit supported parent r
 
 - ReleaseGate and fixture registry: GenVM lint and SDK validation pass.
 - Direct tests: ReleaseGate signer, duplicate tranche across fresh IDs, unchanged-version block, stale version, registry failure, cancel and replace; evidence canonicalization/retry tests also pass.
-- Frontend: TypeScript check and unit tests pass. StudioNet write helpers estimate the fee and apply the configured x10 multiplier. The browser stores transaction hashes before receipt polling; contract reads use the GenLayer SDK.
-- `npm run verify:network` passed all 28 accepted-registry checks and 65 ReleaseGate checks, including finalized status and contract destination for all 40 recorded transactions, plus fresh SDK reads of the final state.
+- Frontend: TypeScript check and unit tests pass. The live runner invokes the app’s shared write function with a scripted EIP-1193 provider backed by faucet-funded test keys. It exercises GenLayer fee estimation and applies the x10 multiplier. The desktop production check separately verified the live reads. Interactive wallet signing in the desktop browser was not part of that check.
+- `npm run verify:network` passed all 28 accepted-registry checks and 65 ReleaseGate checks, including finalized status and contract destination for all 40 recorded transactions. Run it from `frontend` after `npm ci` in a public clone. It reads the published snapshots and saves its reports under ignored `.data/`.
 
 ## Transaction record
 

@@ -1,5 +1,5 @@
 {
-  "contributionType": "Projects",
+  "contributionType": "Milestones",
   "title": "Recall ReleaseGate Milestone V1",
   "projectName": "Recall",
   "primaryTagSuggestion": "Governance",
@@ -12,7 +12,7 @@
     },
     {
       "heading": "Verify the contracts",
-      "instruction": "Open the ReleaseGate GenLayer Explorer Contract evidence row. Confirm it is on StudioNet and that get_registry_address points to the accepted Recall registry. The other Explorer contract rows are separately labeled fixture deployments."
+      "instruction": "Open the ReleaseGate GenLayer Explorer Contract evidence row. Confirm it is on StudioNet and that the pinned registry shown in Release Desk matches the separate accepted Recall registry row. The two fixture contracts have their own labeled rows."
     },
     {
       "heading": "Inspect authentic notices",
@@ -24,7 +24,7 @@
     },
     {
       "heading": "Review code and verification",
-      "instruction": "Inspect contracts/release_gate.py, the direct tests, sanitized proof snapshot, and read-only network verification. ReleaseGate stores non-monetary instructions only; it does not transfer funds."
+      "instruction": "Inspect the ReleaseGate source, direct tests, proof snapshot, and network verification. To reproduce the read-only checks, run npm ci and npm run verify:network in frontend. You do not need a wallet or a private receipt manifest."
     }
   ],
   "expectedOutcome": "Release Desk reads show the correction and retraction cases blocking their dependent instructions while preserving completed claims and the unrelated branch. Live correction owner reviews remain UNCERTAIN; only the separate fixture reaches SUPPORTED and claims a v2 replacement. Host and caller attacks are rejected. ReleaseGate never holds or transfers funds.",
@@ -81,7 +81,7 @@
     {
       "type": "GitHub File",
       "label": "ReleaseGate source",
-      "url": "https://github.com/JWattjr/Recall/blob/main/contracts/release_gate.py"
+      "url": "https://github.com/JWattjr/Recall/blob/8fdbccad402cab4a66145f7949e37dd1871897e6/contracts/release_gate.py"
     },
     {
       "type": "GitHub File",
@@ -101,7 +101,7 @@
     {
       "type": "GitHub File",
       "label": "ReleaseGate direct tests",
-      "url": "https://github.com/JWattjr/Recall/blob/main/tests/test_release_gate.py"
+      "url": "https://github.com/JWattjr/Recall/blob/8fdbccad402cab4a66145f7949e37dd1871897e6/tests/test_release_gate.py"
     },
     {
       "type": "GitHub File",

@@ -2,7 +2,7 @@
 
 **Evidence changes. Decisions follow.** Recall asks: “This evidence was corrected or withdrawn. Which decisions now need reviewing?”
 
-[Open Recall](https://recall-genlayer.vercel.app) · [Proof](docs/PROOF_MANIFEST.md) · [Demo](docs/DEMO.md) · [Tutorial](docs/TUTORIAL.md) · [Submission handoff](docs/OWNER_SUBMISSION.md)
+[Open Recall](https://recall-genlayer.vercel.app) · [Release Desk](https://recall-genlayer.vercel.app/release-desk) · [Proof](docs/PROOF_MANIFEST.md) · [Milestone submission](docs/MILESTONE_V1_SUBMISSION.md)
 
 Application repository: [JWattjr/Recall](https://github.com/JWattjr/Recall). Recall builds on the [Evidence Retraction Registry contract accepted September 28, 2026](https://portal.genlayer.foundation/contribution/212407). This repository preserves that history and adds the complete application: recorded cases, live finalized reads, wallet workflows, proof inspection, owner recovery, verified correction and retraction cases, and the ReleaseGate consumer with its Release Desk. The earlier accepted contract is disclosed, not claimed as new work.
 
@@ -71,7 +71,7 @@ python -m venv .venv
 .\.venv\Scripts\genvm-lint.exe check contracts/release_gate_fixture_registry.py --json
 ```
 
-The shipping run used the existing parent-directory environment; exact commands and results are in [release verification](docs/RELEASE_VERIFICATION.md) and the [ReleaseGate proof report](docs/RELEASE_GATE_V1_PROOF.md). Direct tests mock web/model I/O. `npm run verify:network` performs SDK-only reads of the accepted v3 and ReleaseGate deployments. Its legacy full receipt audit and all scripted test keys stay under the gitignored `.data/` directory; the tracked ReleaseGate verification snapshot contains only safe checks and final readbacks. The live ReleaseGate proof runner funds generated test keys with the StudioNet faucet and saves each transaction hash before polling so a run can resume without resubmitting.
+From `frontend`, run `npm run verify:network` after `npm ci` to verify the accepted registry and ReleaseGate on StudioNet. The verifier reads the committed proof snapshots and saves fresh results in ignored `.data/`. No wallet or operator manifest is required. The checks take roughly ten minutes because receipt requests are spaced at least ten seconds apart. The live proof runner uses separate faucet-funded test keys and saves each transaction hash before polling. See the [ReleaseGate proof report](docs/RELEASE_GATE_V1_PROOF.md) and [baseline release verification](docs/RELEASE_VERIFICATION.md).
 
 ## Mechanism
 

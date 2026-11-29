@@ -201,7 +201,7 @@ export function ReleaseDesk() {
         <span className="release-kicker">FEATURED CASE</span>
         <h2 id="release-case-heading">{fixtureRequired ? "A correction blocks only the dependent tranches." : "A correction pauses only the tranches that rely on it."}</h2>
         <p>{fixtureRequired
-          ? "The authentic correction blocked the live parent and child. Two live owner reviews returned UNCERTAIN, so the real grant remains blocked. The separate fixture below demonstrates the successful replacement mechanics."
+          ? "The authentic correction blocked the parent and child on StudioNet. Two live owner reviews returned UNCERTAIN, so the synthetic grant remains blocked. The separate fixture below shows how a replacement can be claimed."
           : "Completed releases remain in the audit trail. An unrelated grant remains eligible. A supported parent reassessment can authorize a replacement at its new version; the child decision remains blocked."}</p>
       </div>
       <a href={`${EXPLORER}/address/${configured ? RELEASE_GATE : RELEASE_GATE_REGISTRY}`} target="_blank" rel="noreferrer">Open contract in Explorer <ExternalLink size={14} /></a>

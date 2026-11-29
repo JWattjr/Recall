@@ -6,6 +6,10 @@ The accepted Recall registry remains deployed at [0x790b3faD72076e1A5A3eA3C1FE84
 - [Sanitized proof snapshot with all 40 transaction links and expected outcomes](../deployments/release-gate-v1-proof.json)
 - [Independent paced network verification](../deployments/release-gate-v1-network-verification.json)
 - [Release Desk](https://recall-genlayer.vercel.app/release-desk)
+- [Source diff against accepted baseline](https://github.com/JWattjr/Recall/compare/28a2b42be01a1a19c259af38a349a9916312b095...8fdbccad402cab4a66145f7949e37dd1871897e6)
+- [ReleaseGate source at the proof revision](https://github.com/JWattjr/Recall/blob/8fdbccad402cab4a66145f7949e37dd1871897e6/contracts/release_gate.py)
+
+To recheck from a public clone, run `npm ci` and `npm run verify:network` in `frontend`. The verifier uses the committed snapshots for SDK reads and writes its fresh reports to ignored `.data/`. StudioNet receipt pacing makes the run take roughly ten minutes.
 
 The authentic Europe PMC material correction advanced its source to CORRECTED v2 and blocked its dependent parent/child. Two live owner assessments returned UNCERTAIN; that grant remains blocked. A fresh authentic retraction advanced its separate source to RETRACTED v2; the dependent child stayed blocked, the post-notice claim was rejected, and the completed pre-notice claim was preserved. Preflighted host and caller attacks were rejected. Successful SUPPORTED recovery and replacement-claim mechanics are on separately labeled deterministic fixture contracts only; they are not live LLM or publisher evidence.
 
