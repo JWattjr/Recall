@@ -1,51 +1,99 @@
 {
-  "checked_at": "2026-10-09T11:17:44.832Z",
+  "checked_at": "2026-11-29T20:28:57.672Z",
+  "link_count": 14,
+  "all_links_ok": true,
+  "required_release_gate_explorer_contract_row": true,
+  "field_lengths": {
+    "title": 31,
+    "oneLiner": 92,
+    "description": 937,
+    "expectedOutcome": 360,
+    "stewardResponse": 725
+  },
   "links": [
     {
-      "url": "https://recall-genlayer.vercel.app",
+      "url": "https://recall-genlayer.vercel.app/release-desk",
       "status": 200,
-      "final_url": "https://recall-genlayer.vercel.app/"
+      "final_url": "https://recall-genlayer.vercel.app/release-desk",
+      "ok": true
     },
     {
       "url": "https://github.com/JWattjr/Recall",
       "status": 200,
-      "final_url": "https://github.com/JWattjr/Recall"
+      "final_url": "https://github.com/JWattjr/Recall",
+      "ok": true
+    },
+    {
+      "url": "https://explorer-studio.genlayer.com/address/0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "status": 200,
+      "final_url": "https://explorer-studio.genlayer.com/address/0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "ok": true
     },
     {
       "url": "https://explorer-studio.genlayer.com/address/0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
       "status": 200,
-      "final_url": "https://explorer-studio.genlayer.com/address/0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05"
+      "final_url": "https://explorer-studio.genlayer.com/address/0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "ok": true
     },
     {
-      "url": "https://github.com/JWattjr/Recall/blob/main/docs/PROOF_MANIFEST.md",
+      "url": "https://explorer-studio.genlayer.com/address/0x45A9E0b3e22dc496804D16B9245b033427B222f9",
       "status": 200,
-      "final_url": "https://github.com/JWattjr/Recall/blob/main/docs/PROOF_MANIFEST.md"
+      "final_url": "https://explorer-studio.genlayer.com/address/0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "ok": true
     },
     {
-      "url": "https://github.com/JWattjr/Recall/blob/main/deployments/recall-v3-release.json",
+      "url": "https://explorer-studio.genlayer.com/address/0xd766EBd2E18DACc582CfE28b39e448dC6A85624B",
       "status": 200,
-      "final_url": "https://github.com/JWattjr/Recall/blob/main/deployments/recall-v3-release.json"
+      "final_url": "https://explorer-studio.genlayer.com/address/0xd766EBd2E18DACc582CfE28b39e448dC6A85624B",
+      "ok": true
     },
     {
-      "url": "https://github.com/JWattjr/Recall/blob/main/docs/RELEASE_VERIFICATION.md",
+      "url": "https://explorer-studio.genlayer.com/tx/0x605c3760dfd0c048a3f8c85f24743ad6f1af5e6c956be2a4cce62275a2e961e3",
       "status": 200,
-      "final_url": "https://github.com/JWattjr/Recall/blob/main/docs/RELEASE_VERIFICATION.md"
+      "final_url": "https://explorer-studio.genlayer.com/tx/0x605c3760dfd0c048a3f8c85f24743ad6f1af5e6c956be2a4cce62275a2e961e3",
+      "ok": true
     },
     {
-      "url": "https://github.com/JWattjr/Recall/blob/main/tests/test_steward_protections.py",
+      "url": "https://explorer-studio.genlayer.com/tx/0x784e44e1a65d561903a8020e384f37085da465ad53585b6fcee7bea2f6ba9999",
       "status": 200,
-      "final_url": "https://github.com/JWattjr/Recall/blob/main/tests/test_steward_protections.py"
+      "final_url": "https://explorer-studio.genlayer.com/tx/0x784e44e1a65d561903a8020e384f37085da465ad53585b6fcee7bea2f6ba9999",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/JWattjr/Recall/blob/main/contracts/release_gate.py",
+      "status": 200,
+      "final_url": "https://github.com/JWattjr/Recall/blob/main/contracts/release_gate.py",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/JWattjr/Recall/blob/main/docs/RELEASE_GATE_V1_PROOF.md",
+      "status": 200,
+      "final_url": "https://github.com/JWattjr/Recall/blob/main/docs/RELEASE_GATE_V1_PROOF.md",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/JWattjr/Recall/blob/main/deployments/release-gate-v1-proof.json",
+      "status": 200,
+      "final_url": "https://github.com/JWattjr/Recall/blob/main/deployments/release-gate-v1-proof.json",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/JWattjr/Recall/blob/main/deployments/release-gate-v1-network-verification.json",
+      "status": 200,
+      "final_url": "https://github.com/JWattjr/Recall/blob/main/deployments/release-gate-v1-network-verification.json",
+      "ok": true
+    },
+    {
+      "url": "https://github.com/JWattjr/Recall/blob/main/tests/test_release_gate.py",
+      "status": 200,
+      "final_url": "https://github.com/JWattjr/Recall/blob/main/tests/test_release_gate.py",
+      "ok": true
     },
     {
       "url": "https://github.com/JWattjr/Recall/blob/main/docs/submission/STEWARD_RESPONSE.md",
       "status": 200,
-      "final_url": "https://github.com/JWattjr/Recall/blob/main/docs/submission/STEWARD_RESPONSE.md"
+      "final_url": "https://github.com/JWattjr/Recall/blob/main/docs/submission/STEWARD_RESPONSE.md",
+      "ok": true
     }
-  ],
-  "field_lengths": {
-    "oneLiner": 158,
-    "description": 951,
-    "expectedOutcome": 498,
-    "stewardResponse": 874
-  }
+  ]
 }
