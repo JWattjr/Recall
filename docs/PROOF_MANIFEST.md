@@ -1,10 +1,21 @@
-# Protected v3 proof manifest - 9 October 2026
+# ReleaseGate Milestone V1 proof manifest - 29 November 2026
+
+The accepted Recall registry remains deployed at [0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05](https://explorer-studio.genlayer.com/address/0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05). The new ReleaseGate consumer is separately deployed at [0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5](https://explorer-studio.genlayer.com/address/0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5) on StudioNet 61999 and pins the accepted registry. It stores non-monetary synthetic grant instructions and never holds or transfers funds.
+
+- [Detailed ReleaseGate proof report](RELEASE_GATE_V1_PROOF.md)
+- [Sanitized proof snapshot with all 40 transaction links and expected outcomes](../deployments/release-gate-v1-proof.json)
+- [Independent paced network verification](../deployments/release-gate-v1-network-verification.json)
+- [Release Desk](https://recall-genlayer.vercel.app/release-desk)
+
+The authentic Europe PMC material correction advanced its source to CORRECTED v2 and blocked its dependent parent/child. Two live owner assessments returned UNCERTAIN; that grant remains blocked. A fresh authentic retraction advanced its separate source to RETRACTED v2; the dependent child stayed blocked, the post-notice claim was rejected, and the completed pre-notice claim was preserved. Preflighted host and caller attacks were rejected. Successful SUPPORTED recovery and replacement-claim mechanics are on separately labeled deterministic fixture contracts only; they are not live LLM or publisher evidence.
+
+## Protected v3 proof manifest - 9 October 2026
 
 Contract `0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05` on StudioNet 61999, hosted development simulation. Normalized LF/trimmed-end source SHA-256: `fd2d74310d6b59fe58b0a05c8139b143c54436e7dbe98772636855d38590676c`.
 
 Runner: `py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6`.
 
-[Release receipts and finalized reads](../deployments/recall-v3-release.json) | [Independent network verification](../deployments/recall-v3-network-verification.json).
+[Release receipt index and finalized reads](../deployments/recall-v3-release.json) | [Sanitized ReleaseGate network verification](../deployments/release-gate-v1-network-verification.json). The legacy full v3 receipt audit is retained locally under ignored `.data/` and is not part of this repository.
 
 ## Current release
 

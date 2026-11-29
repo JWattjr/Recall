@@ -1,0 +1,40 @@
+{
+  "releaseGateAddress": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+  "registryAddress": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+  "chainId": 61999,
+  "featuredInstructionIds": [
+    "milestone-claimed",
+    "milestone-held",
+    "milestone-independent",
+    "milestone-retraction-claimed",
+    "milestone-retraction-held"
+  ],
+  "proofManifest": "https://github.com/JWattjr/Recall/blob/main/docs/RELEASE_GATE_V1_PROOF.md",
+  "authenticRetraction": {
+    "doi": "10.11607/prd.476",
+    "originalPmid": "29641633",
+    "noticePmid": "29940049",
+    "sourceId": "milestone-retraction-study-20261129",
+    "parentId": "milestone-retraction-parent-20261129",
+    "childId": "milestone-retraction-child-20261129",
+    "noticeTransaction": "0x784e44e1a65d561903a8020e384f37085da465ad53585b6fcee7bea2f6ba9999",
+    "completedClaimTransaction": "0x43a4da0aad69b01c76a88b8a593b306695f2949dcaca29f8f980ebc5928767cc",
+    "blockedClaimTransaction": "0x517be4eba7a982c3fe078dc2885879051fe134a12026dcb78675a57546554a87"
+  },
+  "fallbackFixture": {
+    "required": true,
+    "label": "Fixture-only transition; not an authentic registry notice or live LLM assessment",
+    "releaseGateAddress": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+    "registryAddress": "0xd766EBd2E18DACc582CfE28b39e448dC6A85624B",
+    "parentId": "fixture-parent-20261129",
+    "childId": "fixture-child-20261129",
+    "independentId": "fixture-independent-20261129",
+    "claimedInstructionId": "fixture-claimed",
+    "heldInstructionId": "fixture-held",
+    "replacementInstructionId": "fixture-replacement",
+    "failedLiveReassessmentTransactions": [
+      "0xb06afbd10f699b51396a81dc114fc07bd9622ec4de1ba991ab6583cdb6054933",
+      "0x7188d50d3ff3cd20974735a3daa008ef1885b69fca6aa073c6ab44c11e7b608f"
+    ]
+  }
+}

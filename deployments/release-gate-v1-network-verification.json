@@ -1,0 +1,1038 @@
+{
+  "checked_at": "2026-11-29T20:08:06.840Z",
+  "network": {
+    "name": "GenLayer StudioNet",
+    "chain_id": 61999,
+    "rpc": "https://studio.genlayer.com/api"
+  },
+  "checks": {
+    "accepted_registry_code": true,
+    "release_gate_code_and_registry_binding": true,
+    "fixture_contract_sources": true,
+    "tx:register-source": true,
+    "tx:register-parent": true,
+    "tx:register-child": true,
+    "tx:register-independent": true,
+    "tx:reject-unauthorized-host": true,
+    "tx:reject-unauthorized-caller": true,
+    "tx:deploy-release-gate": true,
+    "tx:queue-parent-claimed": true,
+    "tx:queue-parent-held": true,
+    "tx:queue-independent": true,
+    "tx:claim-parent-before-notice": true,
+    "tx:correction-notice-attempt-1": true,
+    "tx:reject-held-claim-after-notice": true,
+    "tx:claim-independent-after-notice": true,
+    "tx:owner-reassessment-attempt-1": true,
+    "tx:owner-reassessment-attempt-2": true,
+    "tx:fixture-deploy-registry": true,
+    "tx:fixture-deploy-release-gate": true,
+    "tx:fixture-queue-claimed": true,
+    "tx:fixture-queue-held": true,
+    "tx:fixture-queue-independent": true,
+    "tx:fixture-claim-before": true,
+    "tx:fixture-block-notice-like": true,
+    "tx:fixture-reject-blocked-claim": true,
+    "tx:fixture-claim-unrelated": true,
+    "tx:fixture-reassess-parent": true,
+    "tx:fixture-reject-stale-claim": true,
+    "tx:fixture-queue-replacement": true,
+    "tx:fixture-claim-replacement": true,
+    "tx:register-retraction-source": true,
+    "tx:register-retraction-parent": true,
+    "tx:register-retraction-child": true,
+    "tx:register-host-policy-source": true,
+    "tx:reject-unauthorized-host-preflighted": true,
+    "tx:reject-unauthorized-caller-preflighted": true,
+    "tx:queue-retraction-claimed": true,
+    "tx:queue-retraction-held": true,
+    "tx:claim-retraction-before-notice": true,
+    "tx:retraction-notice-attempt-1": true,
+    "tx:reject-retraction-held-claim": true,
+    "source:milestone-study-20261129": true,
+    "source:milestone-retraction-study-20261129": true,
+    "decision:milestone-parent-20261129": true,
+    "decision:milestone-child-20261129": true,
+    "decision:milestone-independent-20261129": true,
+    "decision:milestone-retraction-parent-20261129": true,
+    "decision:milestone-retraction-child-20261129": true,
+    "notice:N-000003": true,
+    "notice:N-000004": true,
+    "instruction:milestone-claimed": true,
+    "instruction:milestone-held": true,
+    "instruction:milestone-independent": true,
+    "instruction:milestone-retraction-claimed": true,
+    "instruction:milestone-retraction-held": true,
+    "fixture-instruction:fixture-claimed": true,
+    "fixture-instruction:fixture-held": true,
+    "fixture-instruction:fixture-replacement": true,
+    "fixture-instruction:fixture-independent": true,
+    "fixture-decision:parent": true,
+    "fixture-decision:child": true,
+    "fixture-decision:independent": true,
+    "fixture-replacement-entitlement-consumed-once": true
+  },
+  "transactions": [
+    {
+      "operation": "register-source",
+      "hash": "0x7ba312817eece75a6406ec623666cfd833b664954b4701779a1f7101f550b7e4",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x7ba312817eece75a6406ec623666cfd833b664954b4701779a1f7101f550b7e4"
+    },
+    {
+      "operation": "register-parent",
+      "hash": "0x978cab687e75db4a2fbc2caeb4ebc9cb94efbb491f0eed39ace8179e991577d9",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x978cab687e75db4a2fbc2caeb4ebc9cb94efbb491f0eed39ace8179e991577d9"
+    },
+    {
+      "operation": "register-child",
+      "hash": "0x3163f109bdcf1b1a05d199a4b4ecbd7acd4784f35217be92d0dc532398704a30",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x3163f109bdcf1b1a05d199a4b4ecbd7acd4784f35217be92d0dc532398704a30"
+    },
+    {
+      "operation": "register-independent",
+      "hash": "0x2635660c4ab90c625e9af86d7bba9bc9afe22bd3767679a8977c639f1818c315",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x2635660c4ab90c625e9af86d7bba9bc9afe22bd3767679a8977c639f1818c315"
+    },
+    {
+      "operation": "reject-unauthorized-host",
+      "hash": "0x64d8daaceeca7b50721893d04e1938a33fa70b4d3a892156e131dbb672b9b338",
+      "status": "FINALIZED",
+      "execution": "ERROR",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x64d8daaceeca7b50721893d04e1938a33fa70b4d3a892156e131dbb672b9b338"
+    },
+    {
+      "operation": "reject-unauthorized-caller",
+      "hash": "0x139808231026fd1522a132cdfb0fa6a13d27aea2549ec7f4832c2a4bb4dff23e",
+      "status": "FINALIZED",
+      "execution": "ERROR",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x139808231026fd1522a132cdfb0fa6a13d27aea2549ec7f4832c2a4bb4dff23e"
+    },
+    {
+      "operation": "deploy-release-gate",
+      "hash": "0x67e925ed20dc8cf7befc1083370fea817fa15aeeabc329d63bc5da13cb0ead6d",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x67e925ed20dc8cf7befc1083370fea817fa15aeeabc329d63bc5da13cb0ead6d"
+    },
+    {
+      "operation": "queue-parent-claimed",
+      "hash": "0xf74a987dbcb0c73d52c4c91b6e62bea2c9b551ab6ba2ecfbe78046f993dad13d",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xf74a987dbcb0c73d52c4c91b6e62bea2c9b551ab6ba2ecfbe78046f993dad13d"
+    },
+    {
+      "operation": "queue-parent-held",
+      "hash": "0xf3591213f26e40e4b055a89f27762c6a9a4eef6e3a736808b7f660c7e6ebe005",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xf3591213f26e40e4b055a89f27762c6a9a4eef6e3a736808b7f660c7e6ebe005"
+    },
+    {
+      "operation": "queue-independent",
+      "hash": "0xb19d678fa809fec109ac5c0fe8c0d2a2c5ba5394e08b0985115976e184049e7a",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xb19d678fa809fec109ac5c0fe8c0d2a2c5ba5394e08b0985115976e184049e7a"
+    },
+    {
+      "operation": "claim-parent-before-notice",
+      "hash": "0x2ff5a4806f3c6aaf2d3554585a466400e153ff9698fd0181b497dc79e8a8e444",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x2ff5a4806f3c6aaf2d3554585a466400e153ff9698fd0181b497dc79e8a8e444"
+    },
+    {
+      "operation": "correction-notice-attempt-1",
+      "hash": "0x605c3760dfd0c048a3f8c85f24743ad6f1af5e6c956be2a4cce62275a2e961e3",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x605c3760dfd0c048a3f8c85f24743ad6f1af5e6c956be2a4cce62275a2e961e3"
+    },
+    {
+      "operation": "reject-held-claim-after-notice",
+      "hash": "0xaaecfaf5e1a012ce0e21164016dd3360c783726fb8c38bd93479973a6e39c11c",
+      "status": "FINALIZED",
+      "execution": "ERROR",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xaaecfaf5e1a012ce0e21164016dd3360c783726fb8c38bd93479973a6e39c11c"
+    },
+    {
+      "operation": "claim-independent-after-notice",
+      "hash": "0xfa2b78c33620dfbce2a1472c32837ece4cc86eeba6212b5edb1506f8561c01a0",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xfa2b78c33620dfbce2a1472c32837ece4cc86eeba6212b5edb1506f8561c01a0"
+    },
+    {
+      "operation": "owner-reassessment-attempt-1",
+      "hash": "0xb06afbd10f699b51396a81dc114fc07bd9622ec4de1ba991ab6583cdb6054933",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xb06afbd10f699b51396a81dc114fc07bd9622ec4de1ba991ab6583cdb6054933"
+    },
+    {
+      "operation": "owner-reassessment-attempt-2",
+      "hash": "0x7188d50d3ff3cd20974735a3daa008ef1885b69fca6aa073c6ab44c11e7b608f",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x7188d50d3ff3cd20974735a3daa008ef1885b69fca6aa073c6ab44c11e7b608f"
+    },
+    {
+      "operation": "fixture-deploy-registry",
+      "hash": "0xe2c23d5da21929258264fec4f3baeb95c8d2dfec08dee4f504d71e0f9dbab3d0",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xd766EBd2E18DACc582CfE28b39e448dC6A85624B",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xe2c23d5da21929258264fec4f3baeb95c8d2dfec08dee4f504d71e0f9dbab3d0"
+    },
+    {
+      "operation": "fixture-deploy-release-gate",
+      "hash": "0xcb3328a445926ac71acdc8d0751d9c54fb05376ceba8f38cf37cd32fab9526e6",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xcb3328a445926ac71acdc8d0751d9c54fb05376ceba8f38cf37cd32fab9526e6"
+    },
+    {
+      "operation": "fixture-queue-claimed",
+      "hash": "0x30cafeb17ca925907611a3739d21f084b192a23bd4baa718348152bf3a7b988b",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x30cafeb17ca925907611a3739d21f084b192a23bd4baa718348152bf3a7b988b"
+    },
+    {
+      "operation": "fixture-queue-held",
+      "hash": "0x28279ace85845876dabaa3281e4c177d4cf2c2d8257db8c4cf4c8cbae2c8f55a",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x28279ace85845876dabaa3281e4c177d4cf2c2d8257db8c4cf4c8cbae2c8f55a"
+    },
+    {
+      "operation": "fixture-queue-independent",
+      "hash": "0xc64d34e8b988b06e687414c0d9edc460ba486a777d926e2594726f60cb29e031",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xc64d34e8b988b06e687414c0d9edc460ba486a777d926e2594726f60cb29e031"
+    },
+    {
+      "operation": "fixture-claim-before",
+      "hash": "0xc4761b04aa54930b6a94dcf8c9c280a6810bf802ad6e3b866b4b9985ed08767b",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xc4761b04aa54930b6a94dcf8c9c280a6810bf802ad6e3b866b4b9985ed08767b"
+    },
+    {
+      "operation": "fixture-block-notice-like",
+      "hash": "0xe8c676b81bcd4959ea230bb980bb3133b93116252488cfe381a319f1f11895d3",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xd766EBd2E18DACc582CfE28b39e448dC6A85624B",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xe8c676b81bcd4959ea230bb980bb3133b93116252488cfe381a319f1f11895d3"
+    },
+    {
+      "operation": "fixture-reject-blocked-claim",
+      "hash": "0xfbc1b21b82325b0bcd30e7673add2b5b459689c81c74ae311232aea0cb793718",
+      "status": "FINALIZED",
+      "execution": "ERROR",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xfbc1b21b82325b0bcd30e7673add2b5b459689c81c74ae311232aea0cb793718"
+    },
+    {
+      "operation": "fixture-claim-unrelated",
+      "hash": "0x0121376acd31810d406490ebd0036466b81e4d9ecdc8a51434070b5a73775cbb",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x0121376acd31810d406490ebd0036466b81e4d9ecdc8a51434070b5a73775cbb"
+    },
+    {
+      "operation": "fixture-reassess-parent",
+      "hash": "0x96a5d312932e8ed3d014221018f832f05ff2a0ffcac5c6be0a6cf73ffe73576e",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xd766EBd2E18DACc582CfE28b39e448dC6A85624B",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x96a5d312932e8ed3d014221018f832f05ff2a0ffcac5c6be0a6cf73ffe73576e"
+    },
+    {
+      "operation": "fixture-reject-stale-claim",
+      "hash": "0xcc22576c23dffc8f2cb690eedaca9c7d8b8956a7c0397343ba472169b85545de",
+      "status": "FINALIZED",
+      "execution": "ERROR",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xcc22576c23dffc8f2cb690eedaca9c7d8b8956a7c0397343ba472169b85545de"
+    },
+    {
+      "operation": "fixture-queue-replacement",
+      "hash": "0x0645e386669ffef837a408e06fd17e88fe02dcbf8ad7ae5211f2a500f4319ad6",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x0645e386669ffef837a408e06fd17e88fe02dcbf8ad7ae5211f2a500f4319ad6"
+    },
+    {
+      "operation": "fixture-claim-replacement",
+      "hash": "0x182270fcb91c24e02444546d8f37e92a4d04407e1cfc6dca34a077e8f65844b6",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x182270fcb91c24e02444546d8f37e92a4d04407e1cfc6dca34a077e8f65844b6"
+    },
+    {
+      "operation": "register-retraction-source",
+      "hash": "0x8f34186e22a02d278cc99403c5060a1d382e3e1f505d7add9f914c41b2ae2658",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x8f34186e22a02d278cc99403c5060a1d382e3e1f505d7add9f914c41b2ae2658"
+    },
+    {
+      "operation": "register-retraction-parent",
+      "hash": "0xf93c024d46a4645c407e864ef3f6277cf41286b774ff13341b522e731cfdfebf",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xf93c024d46a4645c407e864ef3f6277cf41286b774ff13341b522e731cfdfebf"
+    },
+    {
+      "operation": "register-retraction-child",
+      "hash": "0x6fe4176a0239501dbf740b6689bb0f3346dfb616e07b7cb86046d213cd6cca48",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x6fe4176a0239501dbf740b6689bb0f3346dfb616e07b7cb86046d213cd6cca48"
+    },
+    {
+      "operation": "register-host-policy-source",
+      "hash": "0x6e6743118dbd70e3de467f0f8eec6c74108cf5f83189ac54a3edcbace4dbdfaa",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x6e6743118dbd70e3de467f0f8eec6c74108cf5f83189ac54a3edcbace4dbdfaa"
+    },
+    {
+      "operation": "reject-unauthorized-host-preflighted",
+      "hash": "0xd5d007a222b0a1b9772fbbbf201bfd8d183e505bb2d1a979b6bdb4c8c243cf88",
+      "status": "FINALIZED",
+      "execution": "ERROR",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0xd5d007a222b0a1b9772fbbbf201bfd8d183e505bb2d1a979b6bdb4c8c243cf88"
+    },
+    {
+      "operation": "reject-unauthorized-caller-preflighted",
+      "hash": "0x4dc6ba56b0bc28650ff0d7fbbd909ab95141c0fb43c938ccbb266547ee0c2240",
+      "status": "FINALIZED",
+      "execution": "ERROR",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x4dc6ba56b0bc28650ff0d7fbbd909ab95141c0fb43c938ccbb266547ee0c2240"
+    },
+    {
+      "operation": "queue-retraction-claimed",
+      "hash": "0x60874dd36aab1dbf16c43be371331fc0a316c39a28997ec5bad9ada16265360d",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x60874dd36aab1dbf16c43be371331fc0a316c39a28997ec5bad9ada16265360d"
+    },
+    {
+      "operation": "queue-retraction-held",
+      "hash": "0x3ea260cff5f566bdc33d5bf5558133363a6bc3f4aa404f3ab7a3b2196b12af2a",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x3ea260cff5f566bdc33d5bf5558133363a6bc3f4aa404f3ab7a3b2196b12af2a"
+    },
+    {
+      "operation": "claim-retraction-before-notice",
+      "hash": "0x43a4da0aad69b01c76a88b8a593b306695f2949dcaca29f8f980ebc5928767cc",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x43a4da0aad69b01c76a88b8a593b306695f2949dcaca29f8f980ebc5928767cc"
+    },
+    {
+      "operation": "retraction-notice-attempt-1",
+      "hash": "0x784e44e1a65d561903a8020e384f37085da465ad53585b6fcee7bea2f6ba9999",
+      "status": "FINALIZED",
+      "execution": "SUCCESS",
+      "to": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x784e44e1a65d561903a8020e384f37085da465ad53585b6fcee7bea2f6ba9999"
+    },
+    {
+      "operation": "reject-retraction-held-claim",
+      "hash": "0x517be4eba7a982c3fe078dc2885879051fe134a12026dcb78675a57546554a87",
+      "status": "FINALIZED",
+      "execution": "ERROR",
+      "to": "0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+      "explorer": "https://explorer-studio.genlayer.com/tx/0x517be4eba7a982c3fe078dc2885879051fe134a12026dcb78675a57546554a87"
+    }
+  ],
+  "state": {
+    "release_gate_registry": "0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+    "source:milestone-study-20261129": {
+      "current_refs": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29294252%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "notice_hosts": [
+        "eutils.ncbi.nlm.nih.gov",
+        "api.crossref.org",
+        "www.ebi.ac.uk"
+      ],
+      "notice_ids": [
+        "N-000003"
+      ],
+      "publisher_label": "Europe PMC indexed original study; synthetic grant fixture",
+      "registered_by": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "reporters": [],
+      "source_id": "milestone-study-20261129",
+      "source_identifier": "10.1007/s12687-017-0310-z",
+      "status": "CORRECTED",
+      "uncertain_count": 0,
+      "version": 2,
+      "versions": [
+        {
+          "references": [
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28664264%20AND%20SRC:MED&resultType=core&format=json"
+          ],
+          "status": "ACTIVE",
+          "version": 1
+        },
+        {
+          "notice_id": "N-000003",
+          "references": [
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29294252%20AND%20SRC:MED&resultType=core&format=json"
+          ],
+          "status": "CORRECTED",
+          "version": 2
+        }
+      ]
+    },
+    "source:milestone-retraction-study-20261129": {
+      "current_refs": [],
+      "notice_hosts": [
+        "eutils.ncbi.nlm.nih.gov",
+        "api.crossref.org",
+        "www.ebi.ac.uk"
+      ],
+      "notice_ids": [
+        "N-000004"
+      ],
+      "publisher_label": "Europe PMC indexed original study; synthetic grant fixture",
+      "registered_by": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "reporters": [],
+      "source_id": "milestone-retraction-study-20261129",
+      "source_identifier": "10.11607/prd.476",
+      "status": "RETRACTED",
+      "uncertain_count": 0,
+      "version": 2,
+      "versions": [
+        {
+          "references": [
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29641633%20AND%20SRC:MED&resultType=core&format=json"
+          ],
+          "status": "ACTIVE",
+          "version": 1
+        },
+        {
+          "notice_id": "N-000004",
+          "references": [],
+          "status": "RETRACTED",
+          "version": 2
+        }
+      ]
+    },
+    "decision:milestone-parent-20261129": {
+      "authorization_enabled": false,
+      "blocked_by_notice": "N-000003",
+      "blocked_by_source": "milestone-study-20261129",
+      "decision_id": "milestone-parent-20261129",
+      "dependencies": [
+        "S:milestone-study-20261129"
+      ],
+      "last_citations": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29294252%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "last_evidence_digest": "sha256:7a9fe58decc472d89e4d275ceeba32de0ff9faf4c090152ea69257f74dc8d436",
+      "last_input_snapshot_digest": "sha256:bc0c6b5af6e9e7613448642898a9e9eddc42cc205ed7665bb22a2aec972a3524",
+      "last_snapshot_digest": "sha256:b6b4adb2346e523bc2470b7fd2c8b7eacf919a2d726835191a3539cfaff49f18",
+      "last_supporting_decisions": [],
+      "last_validity": "UNCERTAIN",
+      "notice_blockers": [],
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "parent_versions": [
+        {
+          "parent_key": "S:milestone-study-20261129",
+          "version": 2
+        }
+      ],
+      "pre_block_state": {
+        "authorization_enabled": true,
+        "status": "ACTIVE"
+      },
+      "pre_block_version": 1,
+      "purpose": "Synthetic grant authorization to use reported findings from DOI 10.1007/s12687-017-0310-z pending correction review.",
+      "sequence": 5,
+      "status": "BLOCKED_REASSESSMENT",
+      "version": 3
+    },
+    "decision:milestone-child-20261129": {
+      "authorization_enabled": false,
+      "blocked_by_notice": "N-000003",
+      "blocked_by_source": "milestone-study-20261129",
+      "decision_id": "milestone-child-20261129",
+      "dependencies": [
+        "D:milestone-parent-20261129"
+      ],
+      "last_snapshot_digest": "",
+      "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+      "notice_blockers": [
+        "N-000003"
+      ],
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "parent_versions": [
+        {
+          "parent_key": "D:milestone-parent-20261129",
+          "version": 1
+        }
+      ],
+      "pre_block_state": {
+        "authorization_enabled": true,
+        "status": "ACTIVE"
+      },
+      "pre_block_version": 1,
+      "purpose": "Synthetic downstream research grant decision dependent on milestone-parent-20261129 remaining active.",
+      "sequence": 6,
+      "status": "BLOCKED_REASSESSMENT",
+      "version": 1
+    },
+    "decision:milestone-independent-20261129": {
+      "authorization_enabled": true,
+      "decision_id": "milestone-independent-20261129",
+      "dependencies": [
+        "S:report-unrelated"
+      ],
+      "last_snapshot_digest": "",
+      "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "parent_versions": [
+        {
+          "parent_key": "S:report-unrelated",
+          "version": 1
+        }
+      ],
+      "purpose": "Synthetic unrelated evidence-governance grant decision based on COPE retraction guidance.",
+      "sequence": 7,
+      "status": "ACTIVE",
+      "version": 1
+    },
+    "decision:milestone-retraction-parent-20261129": {
+      "authorization_enabled": false,
+      "blocked_by_notice": "N-000004",
+      "blocked_by_source": "milestone-retraction-study-20261129",
+      "decision_id": "milestone-retraction-parent-20261129",
+      "dependencies": [
+        "S:milestone-retraction-study-20261129"
+      ],
+      "last_snapshot_digest": "",
+      "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+      "notice_blockers": [
+        "N-000004"
+      ],
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "parent_versions": [
+        {
+          "parent_key": "S:milestone-retraction-study-20261129",
+          "version": 1
+        }
+      ],
+      "pre_block_state": {
+        "authorization_enabled": true,
+        "status": "ACTIVE"
+      },
+      "pre_block_version": 1,
+      "purpose": "Synthetic grant authorization to use reported findings from DOI 10.11607/prd.476 pending publisher retraction review.",
+      "sequence": 8,
+      "status": "BLOCKED_REASSESSMENT",
+      "version": 1
+    },
+    "decision:milestone-retraction-child-20261129": {
+      "authorization_enabled": false,
+      "blocked_by_notice": "N-000004",
+      "blocked_by_source": "milestone-retraction-study-20261129",
+      "decision_id": "milestone-retraction-child-20261129",
+      "dependencies": [
+        "D:milestone-retraction-parent-20261129"
+      ],
+      "last_snapshot_digest": "",
+      "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+      "notice_blockers": [
+        "N-000004"
+      ],
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "parent_versions": [
+        {
+          "parent_key": "D:milestone-retraction-parent-20261129",
+          "version": 1
+        }
+      ],
+      "pre_block_state": {
+        "authorization_enabled": true,
+        "status": "ACTIVE"
+      },
+      "pre_block_version": 1,
+      "purpose": "Synthetic downstream authorization dependent on milestone-retraction-parent-20261129 remaining active.",
+      "sequence": 9,
+      "status": "BLOCKED_REASSESSMENT",
+      "version": 1
+    },
+    "notice:N-000003": {
+      "affected_decisions": [
+        "milestone-parent-20261129",
+        "milestone-child-20261129"
+      ],
+      "applied_state": {
+        "references": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29294252%20AND%20SRC:MED&resultType=core&format=json"
+        ],
+        "status": "CORRECTED"
+      },
+      "authorized_hosts": [
+        "www.ebi.ac.uk"
+      ],
+      "base_version": 1,
+      "citations": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29294252%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "contest_until": 1796237448,
+      "evidence_digest": "sha256:a1d6960f2f4e835fa4f329803de370c9b75a34d6007fb1262779328d34ce69f9",
+      "finding": "MATERIAL_CORRECTION",
+      "identifier_match": true,
+      "input_snapshot_digest": "sha256:84eb628d5a1c0fb329bece4051ade349f08778fd5bbd43f02e07741bbe3817f5",
+      "notice_id": "N-000003",
+      "pre_notice_state": {
+        "references": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:28664264%20AND%20SRC:MED&resultType=core&format=json"
+        ],
+        "status": "ACTIVE",
+        "version": 1
+      },
+      "references": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29294252%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "snapshot_digest": "sha256:fe4df1cc0f67d6d0a0b00eb863b58fc89ca6968a213c1de1e9df48d6b233eb60",
+      "source_id": "milestone-study-20261129",
+      "source_identifier": "10.1007/s12687-017-0310-z",
+      "status": "APPLIED",
+      "submitted_by": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465"
+    },
+    "notice:N-000004": {
+      "affected_decisions": [
+        "milestone-retraction-parent-20261129",
+        "milestone-retraction-child-20261129"
+      ],
+      "applied_state": {
+        "references": [],
+        "status": "RETRACTED"
+      },
+      "authorized_hosts": [
+        "www.ebi.ac.uk"
+      ],
+      "base_version": 1,
+      "citations": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29940049%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "contest_until": 1796240249,
+      "evidence_digest": "sha256:3391d96efcc1da22e2e7b03c33443d1b414abd064116f27907e15d3fe1bcf1e7",
+      "finding": "RETRACTION",
+      "identifier_match": true,
+      "input_snapshot_digest": "sha256:5d0eeda723df90542b78f384aa98a5f8f7e7212faccbbcfde95baa388d886461",
+      "notice_id": "N-000004",
+      "pre_notice_state": {
+        "references": [
+          "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29641633%20AND%20SRC:MED&resultType=core&format=json"
+        ],
+        "status": "ACTIVE",
+        "version": 1
+      },
+      "references": [
+        "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29940049%20AND%20SRC:MED&resultType=core&format=json"
+      ],
+      "snapshot_digest": "sha256:7f26c455fbc5602b02d7535cbae62043995912c10536da983d14c3459fada35c",
+      "source_id": "milestone-retraction-study-20261129",
+      "source_identifier": "10.11607/prd.476",
+      "status": "APPLIED",
+      "submitted_by": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465"
+    },
+    "instruction:milestone-claimed": {
+      "instruction": {
+        "claimed_by": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+        "decision_id": "milestone-parent-20261129",
+        "decision_version": 1,
+        "grant_id": "grant-study",
+        "instruction_id": "milestone-claimed",
+        "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+        "payload": "Synthetic first tranche; claim remains recorded after the correction notice.",
+        "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+        "status": "CLAIMED",
+        "tranche_id": "tranche-1",
+        "tranche_key": "grant-study::tranche-1",
+        "validity_at_queue": "REGISTERED_BY_AUTHORIZED_CALLER"
+      },
+      "preview": {
+        "available": true,
+        "decision": {
+          "authorization_enabled": false,
+          "blocked_by_notice": "N-000003",
+          "blocked_by_source": "milestone-study-20261129",
+          "decision_id": "milestone-parent-20261129",
+          "dependencies": [
+            "S:milestone-study-20261129"
+          ],
+          "last_citations": [
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29294252%20AND%20SRC:MED&resultType=core&format=json"
+          ],
+          "last_evidence_digest": "sha256:7a9fe58decc472d89e4d275ceeba32de0ff9faf4c090152ea69257f74dc8d436",
+          "last_input_snapshot_digest": "sha256:bc0c6b5af6e9e7613448642898a9e9eddc42cc205ed7665bb22a2aec972a3524",
+          "last_snapshot_digest": "sha256:b6b4adb2346e523bc2470b7fd2c8b7eacf919a2d726835191a3539cfaff49f18",
+          "last_supporting_decisions": [],
+          "last_validity": "UNCERTAIN",
+          "notice_blockers": [],
+          "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+          "parent_versions": [
+            {
+              "parent_key": "S:milestone-study-20261129",
+              "version": 2
+            }
+          ],
+          "pre_block_state": {
+            "authorization_enabled": true,
+            "status": "ACTIVE"
+          },
+          "pre_block_version": 1,
+          "purpose": "Synthetic grant authorization to use reported findings from DOI 10.1007/s12687-017-0310-z pending correction review.",
+          "sequence": 5,
+          "status": "BLOCKED_REASSESSMENT",
+          "version": 3
+        },
+        "eligible": false,
+        "instruction_id": "milestone-claimed",
+        "reason": "Instruction is claimed."
+      }
+    },
+    "instruction:milestone-held": {
+      "instruction": {
+        "decision_id": "milestone-parent-20261129",
+        "decision_version": 1,
+        "grant_id": "grant-study",
+        "instruction_id": "milestone-held",
+        "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+        "payload": "Synthetic second tranche; must stop if source evidence is corrected.",
+        "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+        "status": "QUEUED",
+        "tranche_id": "tranche-2",
+        "tranche_key": "grant-study::tranche-2",
+        "validity_at_queue": "REGISTERED_BY_AUTHORIZED_CALLER"
+      },
+      "preview": {
+        "available": true,
+        "decision": {
+          "authorization_enabled": false,
+          "blocked_by_notice": "N-000003",
+          "blocked_by_source": "milestone-study-20261129",
+          "decision_id": "milestone-parent-20261129",
+          "dependencies": [
+            "S:milestone-study-20261129"
+          ],
+          "last_citations": [
+            "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29294252%20AND%20SRC:MED&resultType=core&format=json"
+          ],
+          "last_evidence_digest": "sha256:7a9fe58decc472d89e4d275ceeba32de0ff9faf4c090152ea69257f74dc8d436",
+          "last_input_snapshot_digest": "sha256:bc0c6b5af6e9e7613448642898a9e9eddc42cc205ed7665bb22a2aec972a3524",
+          "last_snapshot_digest": "sha256:b6b4adb2346e523bc2470b7fd2c8b7eacf919a2d726835191a3539cfaff49f18",
+          "last_supporting_decisions": [],
+          "last_validity": "UNCERTAIN",
+          "notice_blockers": [],
+          "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+          "parent_versions": [
+            {
+              "parent_key": "S:milestone-study-20261129",
+              "version": 2
+            }
+          ],
+          "pre_block_state": {
+            "authorization_enabled": true,
+            "status": "ACTIVE"
+          },
+          "pre_block_version": 1,
+          "purpose": "Synthetic grant authorization to use reported findings from DOI 10.1007/s12687-017-0310-z pending correction review.",
+          "sequence": 5,
+          "status": "BLOCKED_REASSESSMENT",
+          "version": 3
+        },
+        "eligible": false,
+        "instruction_id": "milestone-held",
+        "reason": "Stale decision version; owner must replace this instruction."
+      }
+    },
+    "instruction:milestone-independent": {
+      "instruction": {
+        "claimed_by": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+        "decision_id": "milestone-independent-20261129",
+        "decision_version": 1,
+        "grant_id": "grant-independent",
+        "instruction_id": "milestone-independent",
+        "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+        "payload": "Synthetic independent tranche backed by unrelated COPE guidance.",
+        "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+        "status": "CLAIMED",
+        "tranche_id": "tranche-1",
+        "tranche_key": "grant-independent::tranche-1",
+        "validity_at_queue": "REGISTERED_BY_AUTHORIZED_CALLER"
+      },
+      "preview": {
+        "available": true,
+        "decision": {
+          "authorization_enabled": true,
+          "decision_id": "milestone-independent-20261129",
+          "dependencies": [
+            "S:report-unrelated"
+          ],
+          "last_snapshot_digest": "",
+          "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+          "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+          "parent_versions": [
+            {
+              "parent_key": "S:report-unrelated",
+              "version": 1
+            }
+          ],
+          "purpose": "Synthetic unrelated evidence-governance grant decision based on COPE retraction guidance.",
+          "sequence": 7,
+          "status": "ACTIVE",
+          "version": 1
+        },
+        "eligible": false,
+        "instruction_id": "milestone-independent",
+        "reason": "Instruction is claimed."
+      }
+    },
+    "instruction:milestone-retraction-claimed": {
+      "instruction": {
+        "claimed_by": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+        "decision_id": "milestone-retraction-parent-20261129",
+        "decision_version": 1,
+        "grant_id": "grant-retraction",
+        "instruction_id": "milestone-retraction-claimed",
+        "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+        "payload": "Synthetic first retraction-case tranche; retained as completed history.",
+        "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+        "status": "CLAIMED",
+        "tranche_id": "tranche-1",
+        "tranche_key": "grant-retraction::tranche-1",
+        "validity_at_queue": "REGISTERED_BY_AUTHORIZED_CALLER"
+      },
+      "preview": {
+        "available": true,
+        "decision": {
+          "authorization_enabled": false,
+          "blocked_by_notice": "N-000004",
+          "blocked_by_source": "milestone-retraction-study-20261129",
+          "decision_id": "milestone-retraction-parent-20261129",
+          "dependencies": [
+            "S:milestone-retraction-study-20261129"
+          ],
+          "last_snapshot_digest": "",
+          "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+          "notice_blockers": [
+            "N-000004"
+          ],
+          "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+          "parent_versions": [
+            {
+              "parent_key": "S:milestone-retraction-study-20261129",
+              "version": 1
+            }
+          ],
+          "pre_block_state": {
+            "authorization_enabled": true,
+            "status": "ACTIVE"
+          },
+          "pre_block_version": 1,
+          "purpose": "Synthetic grant authorization to use reported findings from DOI 10.11607/prd.476 pending publisher retraction review.",
+          "sequence": 8,
+          "status": "BLOCKED_REASSESSMENT",
+          "version": 1
+        },
+        "eligible": false,
+        "instruction_id": "milestone-retraction-claimed",
+        "reason": "Instruction is claimed."
+      }
+    },
+    "instruction:milestone-retraction-held": {
+      "instruction": {
+        "decision_id": "milestone-retraction-parent-20261129",
+        "decision_version": 1,
+        "grant_id": "grant-retraction",
+        "instruction_id": "milestone-retraction-held",
+        "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+        "payload": "Synthetic second retraction-case tranche; must stop after the publisher retraction.",
+        "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+        "status": "QUEUED",
+        "tranche_id": "tranche-2",
+        "tranche_key": "grant-retraction::tranche-2",
+        "validity_at_queue": "REGISTERED_BY_AUTHORIZED_CALLER"
+      },
+      "preview": {
+        "available": true,
+        "decision": {
+          "authorization_enabled": false,
+          "blocked_by_notice": "N-000004",
+          "blocked_by_source": "milestone-retraction-study-20261129",
+          "decision_id": "milestone-retraction-parent-20261129",
+          "dependencies": [
+            "S:milestone-retraction-study-20261129"
+          ],
+          "last_snapshot_digest": "",
+          "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+          "notice_blockers": [
+            "N-000004"
+          ],
+          "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+          "parent_versions": [
+            {
+              "parent_key": "S:milestone-retraction-study-20261129",
+              "version": 1
+            }
+          ],
+          "pre_block_state": {
+            "authorization_enabled": true,
+            "status": "ACTIVE"
+          },
+          "pre_block_version": 1,
+          "purpose": "Synthetic grant authorization to use reported findings from DOI 10.11607/prd.476 pending publisher retraction review.",
+          "sequence": 8,
+          "status": "BLOCKED_REASSESSMENT",
+          "version": 1
+        },
+        "eligible": false,
+        "instruction_id": "milestone-retraction-held",
+        "reason": "Recall has blocked this authorization."
+      }
+    },
+    "fixture-instruction:fixture-claimed": {
+      "claimed_by": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+      "decision_id": "fixture-parent-20261129",
+      "decision_version": 1,
+      "grant_id": "grant-fixture",
+      "instruction_id": "fixture-claimed",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "payload": "Fixture-only first tranche; completed before the notice-like transition.",
+      "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+      "status": "CLAIMED",
+      "tranche_id": "tranche-1",
+      "tranche_key": "grant-fixture::tranche-1",
+      "validity_at_queue": "REGISTERED_BY_AUTHORIZED_CALLER"
+    },
+    "fixture-instruction:fixture-held": {
+      "decision_id": "fixture-parent-20261129",
+      "decision_version": 1,
+      "grant_id": "grant-fixture",
+      "instruction_id": "fixture-held",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "payload": "Fixture-only second tranche; blocked at unchanged decision v1.",
+      "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+      "status": "SUPERSEDED",
+      "tranche_id": "tranche-2",
+      "tranche_key": "grant-fixture::tranche-2",
+      "validity_at_queue": "REGISTERED_BY_AUTHORIZED_CALLER"
+    },
+    "fixture-instruction:fixture-replacement": {
+      "claimed_by": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+      "decision_id": "fixture-parent-20261129",
+      "decision_version": 2,
+      "grant_id": "grant-fixture",
+      "instruction_id": "fixture-replacement",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "payload": "Fixture-only replacement at supported parent decision v2.",
+      "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+      "status": "CLAIMED",
+      "tranche_id": "tranche-2",
+      "tranche_key": "grant-fixture::tranche-2",
+      "validity_at_queue": "SUPPORTED"
+    },
+    "fixture-instruction:fixture-independent": {
+      "claimed_by": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+      "decision_id": "fixture-independent-20261129",
+      "decision_version": 1,
+      "grant_id": "grant-unrelated",
+      "instruction_id": "fixture-independent",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "payload": "Fixture-only unrelated tranche remains eligible.",
+      "recipient": "0x58957c6b4942082bce9bad8aa05f905524a52abf",
+      "status": "CLAIMED",
+      "tranche_id": "tranche-1",
+      "tranche_key": "grant-unrelated::tranche-1",
+      "validity_at_queue": "REGISTERED_BY_AUTHORIZED_CALLER"
+    },
+    "fixture-decision:parent": {
+      "authorization_enabled": true,
+      "decision_id": "fixture-parent-20261129",
+      "last_validity": "SUPPORTED",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "status": "ACTIVE",
+      "version": 2
+    },
+    "fixture-decision:child": {
+      "authorization_enabled": false,
+      "decision_id": "fixture-child-20261129",
+      "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "status": "BLOCKED_REASSESSMENT",
+      "version": 1
+    },
+    "fixture-decision:independent": {
+      "authorization_enabled": true,
+      "decision_id": "fixture-independent-20261129",
+      "last_validity": "REGISTERED_BY_AUTHORIZED_CALLER",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "status": "ACTIVE",
+      "version": 1
+    },
+    "fixture_replacement_entitlement": {
+      "consumed": true,
+      "current_instruction_id": "fixture-replacement",
+      "decision_id": "fixture-parent-20261129",
+      "grant_id": "grant-fixture",
+      "owner": "0xc9a73498b5ab7bdc0937409df84fbdc16dedc465",
+      "tranche_id": "tranche-2"
+    }
+  },
+  "failures": []
+}

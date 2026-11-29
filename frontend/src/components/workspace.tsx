@@ -704,6 +704,7 @@ export function Workspace() {
         <div className="sidebar-bottom">
           <span className="network-dot" /> StudioNet{" "}
           <small>Hosted development · 61999</small>
+          <a className="release-desk-link" href="/release-desk">Open Release Desk <ArrowRight size={13} /></a>
           <a href={REPOSITORY} target="_blank" rel="noreferrer">
             View the implementation <ExternalLink size={13} />
           </a>

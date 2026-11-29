@@ -58,7 +58,7 @@ await write('docs/submission/STEWARD_RESPONSE.md', reply);
 const lines = ['# Protected v3 proof manifest - 9 October 2026', '',
   `Contract \`${r.contract_address}\` on StudioNet 61999, hosted development simulation. Normalized LF/trimmed-end source SHA-256: \`${r.source_sha256}\`.`, '',
   'Runner: `py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6`.', '',
-  '[Release receipts and finalized reads](../deployments/recall-v3-release.json) | [Independent network verification](../deployments/recall-v3-network-verification.json).', '',
+  '[Release receipt index and finalized reads](../deployments/recall-v3-release.json) | [Sanitized ReleaseGate network verification](../deployments/release-gate-v1-network-verification.json). The legacy full v3 receipt audit stays under ignored `.data/` and is not committed.', '',
   '## Current release', '',
   'All 14 transactions are FINALIZED with MAJORITY_AGREE: 12 successful writes including deployment and two deliberate ERROR/rollback rejections. Registrations and consequences matched LATEST_FINAL state reads.', '',
   '| Operation | Hash | Execution |', '| --- | --- | --- |'];

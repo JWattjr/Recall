@@ -2,6 +2,7 @@
 .env.*
 !.env.example
 .venv/
+.venv-*/
 __pycache__/
 *.py[cod]
 .pytest_cache/
@@ -15,3 +16,8 @@ node_modules/
 .vercel/
 *.tsbuildinfo
 .impeccable/review/
+.data/
+deployments/recall-v3-network-verification.json
+*.key
+**/*.key
+**/*keystore*.json

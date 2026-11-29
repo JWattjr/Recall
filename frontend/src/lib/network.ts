@@ -1,9 +1,45 @@
 import { createClient } from "genlayer-js";
 import { studionet } from "genlayer-js/chains";
 import { TransactionHashVariant } from "genlayer-js/types";
-import { CONTRACT } from "./case";
+import { CONTRACT, RELEASE_GATE } from "./case";
 import { transactionPhase, type Tx } from "./model";
-export const readClient = () => createClient({ chain: studionet });
+let browserPacerInstalled = false;
+let rpcQueue = Promise.resolve();
+let lastBrowserRpcAt = 0;
+let lastBrowserReceiptPollAt = 0;
+function installBrowserRpcPacer() {
+  if (typeof window === "undefined" || browserPacerInstalled) return;
+  browserPacerInstalled = true;
+  const originalFetch = globalThis.fetch.bind(globalThis);
+  globalThis.fetch = async (input, init) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    if (!url.startsWith("https://studio.genlayer.com/api"))
+      return originalFetch(input, init);
+    let method = "";
+    try {
+      method = JSON.parse(String(init?.body ?? "{}")).method ?? "";
+    } catch { /* Non-JSON request; only the general limiter applies. */ }
+    const receiptPoll = ["eth_getTransactionReceipt", "eth_getTransactionByHash", "gen_getTransactionLifecycle"].includes(method);
+    const turn = rpcQueue.then(async () => {
+      const now = Date.now();
+      const wait = Math.max(
+        0,
+        2200 - (now - lastBrowserRpcAt),
+        receiptPoll ? 10000 - (now - lastBrowserReceiptPollAt) : 0,
+      );
+      if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+      lastBrowserRpcAt = Date.now();
+      if (receiptPoll) lastBrowserReceiptPollAt = lastBrowserRpcAt;
+    });
+    rpcQueue = turn.catch(() => undefined);
+    await turn;
+    return originalFetch(input, init);
+  };
+}
+export const readClient = () => {
+  installBrowserRpcPacer();
+  return createClient({ chain: studionet });
+};
 export async function readRecord(kind: "source" | "decision", id: string) {
   return readClient().readContract({
     address: CONTRACT,
@@ -95,6 +131,76 @@ export type Provider = {
     listener: (...args: unknown[]) => void,
   ) => void;
 };
+export type ReleaseGateWriteMethod =
+  | "queue_release"
+  | "claim_release"
+  | "cancel_release";
+const PENDING_TX_KEY = "recall-release-gate-v1-transactions";
+function providerThatPersistsHash(
+  provider: Provider,
+  method: string,
+): Provider {
+  return {
+    ...provider,
+    request: async (request) => {
+      const result = await provider.request(request);
+      if (
+        request.method === "eth_sendTransaction" &&
+        typeof result === "string" &&
+        /^0x[0-9a-f]{64}$/i.test(result) &&
+        typeof window !== "undefined"
+      ) {
+        try {
+          const existing = JSON.parse(
+            window.localStorage.getItem(PENDING_TX_KEY) ?? "[]",
+          ) as Array<Record<string, unknown>>;
+          if (!existing.some((tx) => tx.hash === result)) {
+            existing.push({
+              hash: result,
+              method,
+              stage: "submitted",
+              createdAt: new Date().toISOString(),
+            });
+            window.localStorage.setItem(
+              PENDING_TX_KEY,
+              JSON.stringify(existing.slice(-12)),
+            );
+          }
+        } catch {
+          console.warn("Submitted transaction hash could not be saved in browser storage.", result);
+        }
+      }
+      return result;
+    },
+  };
+}
+const LLM_FEE_OPTIONS = {
+  leaderTimeunitsAllocation: 300n,
+  validatorTimeunitsAllocation: 600n,
+  executionBudgetPerRound: 788520000000000n,
+} as const;
+export const feeOptionsForWrite = (method: string) =>
+  ["submit_notice", "reassess_decision", "contest_notice"].includes(method)
+    ? LLM_FEE_OPTIONS
+    : {};
+export async function writeWithEstimatedFees(
+  client: ReturnType<typeof createClient>,
+  method: string,
+  write: {
+    address: `0x${string}`;
+    functionName: string;
+    args: (string | bigint)[];
+    value?: bigint;
+  },
+) {
+  const estimate = await client.estimateTransactionFees(feeOptionsForWrite(method));
+  const feeValue = BigInt(estimate.feeValue);
+  if (feeValue <= 0n) throw new Error("StudioNet returned an invalid zero fee estimate.");
+  return client.writeContract({
+    ...write,
+    fees: { distribution: estimate.distribution, feeValue: feeValue * 10n },
+  });
+}
 declare global {
   interface Window {
     ethereum?: Provider;
@@ -152,8 +258,27 @@ export async function submitWrite(
   method: Tx["method"],
   args: (string | number)[],
 ) {
+  return submitContractWrite(account, CONTRACT, method, args, window.ethereum);
+}
+export async function submitReleaseGateWrite(
+  account: `0x${string}`,
+  method: ReleaseGateWriteMethod,
+  args: (string | number)[],
+  provider: Provider | undefined = window.ethereum,
+) {
+  return submitContractWrite(account, RELEASE_GATE, method, args, provider);
+}
+export async function submitContractWrite(
+  account: `0x${string}`,
+  address: `0x${string}`,
+  method: string,
+  args: (string | number)[],
+  provider: Provider | undefined = window.ethereum,
+) {
+  installBrowserRpcPacer();
   await ensureNetwork();
-  const current = (await window.ethereum!.request({
+  if (!provider) throw new Error("Wallet unavailable.");
+  const current = (await provider.request({
     method: "eth_accounts",
   })) as string[];
   if (current[0]?.toLowerCase() !== account.toLowerCase())
@@ -161,12 +286,12 @@ export async function submitWrite(
   const client = createClient({
     chain: studionet,
     account,
-    provider: window.ethereum as NonNullable<
+    provider: providerThatPersistsHash(provider, method) as NonNullable<
       Parameters<typeof createClient>[0]
     >["provider"],
   });
-  const hash: unknown = await client.writeContract({
-    address: CONTRACT,
+  const hash: unknown = await writeWithEstimatedFees(client, method, {
+    address,
     functionName: method,
     args: args.map((v) => (typeof v === "number" ? BigInt(v) : v)),
     value: 0n,
@@ -175,5 +300,47 @@ export async function submitWrite(
     throw new Error(
       "The wallet returned no valid GenLayer transaction ID. Inspect the wallet before retrying.",
     );
+  return hash;
+}
+
+// Deployment helper for the isolated milestone proof runner. It uses the same
+// provider and 10x fee policy as ordinary app writes.
+export async function deployReleaseGate(
+  account: `0x${string}`,
+  code: string,
+  registry: `0x${string}`,
+  provider: Provider | undefined = window.ethereum,
+) {
+  return deployContractWithEstimatedFees(account, code, [registry], provider, "deployReleaseGate");
+}
+
+export async function deployContractWithEstimatedFees(
+  account: `0x${string}`,
+  code: string,
+  args: Array<string | bigint>,
+  provider: Provider | undefined = window.ethereum,
+  method = "deployContract",
+) {
+  installBrowserRpcPacer();
+  await ensureNetwork();
+  if (!provider) throw new Error("Wallet unavailable.");
+  const current = (await provider.request({ method: "eth_accounts" })) as string[];
+  if (current[0]?.toLowerCase() !== account.toLowerCase())
+    throw new Error("Wallet account changed. Reconnect before signing.");
+  const client = createClient({
+    chain: studionet,
+    account,
+    provider: providerThatPersistsHash(provider, method) as NonNullable<Parameters<typeof createClient>[0]>["provider"],
+  });
+  const estimate = await client.estimateTransactionFees({});
+  const feeValue = BigInt(estimate.feeValue);
+  if (feeValue <= 0n) throw new Error("StudioNet returned an invalid zero fee estimate.");
+  const hash: unknown = await client.deployContract({
+    code,
+    args,
+    fees: { distribution: estimate.distribution, feeValue: feeValue * 10n },
+  });
+  if (typeof hash !== "string" || !/^0x[0-9a-f]{64}$/i.test(hash))
+    throw new Error("The wallet returned no valid GenLayer deployment transaction ID.");
   return hash;
 }

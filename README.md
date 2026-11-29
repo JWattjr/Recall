@@ -4,7 +4,7 @@
 
 [Open Recall](https://recall-genlayer.vercel.app) · [Proof](docs/PROOF_MANIFEST.md) · [Demo](docs/DEMO.md) · [Tutorial](docs/TUTORIAL.md) · [Submission handoff](docs/OWNER_SUBMISSION.md)
 
-Application repository: [JWattjr/Recall](https://github.com/JWattjr/Recall). Recall builds on the [Evidence Retraction Registry contract accepted September 28, 2026](https://portal.genlayer.foundation/contribution/212407). This repository preserves that history and adds the complete application: recorded cases, live finalized reads, wallet workflows, proof inspection, owner recovery and the verified material-correction case. The earlier accepted contract is disclosed, not claimed as new work.
+Application repository: [JWattjr/Recall](https://github.com/JWattjr/Recall). Recall builds on the [Evidence Retraction Registry contract accepted September 28, 2026](https://portal.genlayer.foundation/contribution/212407). This repository preserves that history and adds the complete application: recorded cases, live finalized reads, wallet workflows, proof inspection, owner recovery, verified correction and retraction cases, and the ReleaseGate consumer with its Release Desk. The earlier accepted contract is disclosed, not claimed as new work.
 
 GenLayer independently reads a registered publication and a notice. A material correction or retraction versions changed evidence and atomically disables every reachable future authorization in a bounded dependency graph. Unrelated branches remain active. Owners explicitly reassess blocked decisions against current evidence; recovering a parent never recovers its children.
 
@@ -13,6 +13,8 @@ The grants and authorizations are synthetic fixtures; Europe PMC publications ar
 ## Try the workspace
 
 No wallet is needed to explore either recorded retraction or material correction, inspect citations and digests, or trace direct/transitive dependents. Mobile uses an accessible list. **Live network** reads timestamped finalized state for the explicit case manifest, for both cases: `decision-a` recovered to ACTIVE v2 while `decision-b`, `correction-parent-doi` and `correction-child-doi` remain blocked. Failed live reads retain an explicitly labeled snapshot. There is no global source/decision listing view; add known IDs to this browser's bounded manifest.
+
+[Release Desk](https://recall-genlayer.vercel.app/release-desk) reads ReleaseGate and the accepted Recall registry live through the GenLayer SDK. It queues synthetic, non-monetary tranche instructions bound to the exact owner, recipient, decision version and unique grant/tranche key; recipients can claim only while the current Recall view remains eligible. The contract never holds or transfers funds. The authentic correction and retraction proofs block dependent instructions. Both live owner reassessments on the correction case returned UNCERTAIN and left the real grant blocked; the separately labeled deterministic fixture is the only successful replacement/recovery demonstration.
 
 **Local rehearsal** is scripted and generates no hashes or consensus. **Proof & history** separates historical receipts, dated owner-recovery proof, live state and off-chain availability checks.
 
@@ -25,11 +27,20 @@ To write, connect an EIP-1193 wallet on StudioNet 61999. Register a publication 
 | Network | GenLayer StudioNet, chain 61999; hosted development simulator |
 | RPC | `https://studio.genlayer.com/api` |
 | Contract | `0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05` |
+| ReleaseGate | [StudioNet Explorer](https://explorer-studio.genlayer.com/address/0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5) · `0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5` |
 | Contract source | [Source](contracts/evidence_retraction_registry.py), matched by SHA-256 |
 | Runner | `py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6` |
 | Source SHA-256, normalized LF / trimmed end | `fd2d74310d6b59fe58b0a05c8139b143c54436e7dbe98772636855d38590676c` |
 
 On 9 October 2026 the protected instance finalized 12 successful writes, including deployment, plus two deliberate host/caller rollback transactions. Prior consensus-rejected PMID and retrieval attempts remain archived separately. A real retraction and an explicit percentage correction each produced source v2 and blocked direct/transitive dependents while preserving an independent branch. Owner reassessment restored decision-a to ACTIVE v2 / SUPPORTED; decision-b stayed blocked. Every transition matched finalized state reads. See [proof manifest](docs/PROOF_MANIFEST.md) and [verification](docs/RELEASE_VERIFICATION.md).
+
+### ReleaseGate Milestone V1 · 29 November 2026
+
+ReleaseGate is a new consumer contract deployed separately from the accepted registry. Its claim path reads the pinned Recall decision synchronously and rejects stale, blocked, replaced, duplicate, wrong-owner or wrong-recipient instructions. Seven direct tests cover signer checks, cross-ID tranche duplication, unchanged-version blocking, stale versions, registry failure, and cancel/replace. The Release Desk at `/release-desk` displays current finalized state and eligibility from the GenLayer SDK.
+
+The fresh StudioNet proof finalized an authentic material correction and an authentic retraction. The correction case advanced its source to CORRECTED v2; the later owner reviews returned UNCERTAIN and the parent/child remain blocked. The retraction case advanced its source to RETRACTED v2, blocked parent and child, rejected a post-notice claim, and preserved an earlier completed claim. Preflight recorded stable canonical JSON digests and identifier matches over three fetches per evidence URL. Preflighted host and caller attacks were rejected. The complete supported parent recovery and replacement claim are shown only on separate fixture contracts, explicitly labeled as fixture-only.
+
+See the [ReleaseGate proof report](docs/RELEASE_GATE_V1_PROOF.md), the sanitized [proof snapshot](deployments/release-gate-v1-proof.json), and the [network verification snapshot](deployments/release-gate-v1-network-verification.json). The fixture contracts are [ReleaseGate](https://explorer-studio.genlayer.com/address/0x45A9E0b3e22dc496804D16B9245b033427B222f9) and [fixture registry](https://explorer-studio.genlayer.com/address/0xd766EBd2E18DACc582CfE28b39e448dC6A85624B); neither represents an authentic live assessment.
 
 ## Reproduce
 
@@ -46,7 +57,7 @@ npm run build
 npm start
 ```
 
-Read-only exploration needs no environment variables. Next.js 16.3.8, React 19.2.4, genlayer-js 1.1.8 and viem 2.57.2 are pinned. Fonts are self hosted. Vercel deploys `frontend`; configure that root in your own Git integration or run `vercel --prod` there. Forks should create their own project.
+Read-only exploration needs no environment variables. Next.js 16.3.8, React 19.2.4, genlayer-js 2.0.0 and viem 2.57.2 are pinned. Fonts are self hosted. Vercel deploys `frontend`; configure that root in your own Git integration or run `vercel --prod` there. Forks should create their own project.
 
 Contract setup from this repository root:
 
@@ -56,9 +67,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\genvm-lint.exe check contracts/evidence_retraction_registry.py --json
 .\.venv\Scripts\genvm-lint.exe schema contracts/evidence_retraction_registry.py --output contracts/abi.json
+.\.venv\Scripts\genvm-lint.exe check contracts/release_gate.py --json
+.\.venv\Scripts\genvm-lint.exe check contracts/release_gate_fixture_registry.py --json
 ```
 
-The shipping run used the existing parent-directory environment; exact commands and results are in [release verification](docs/RELEASE_VERIFICATION.md). Direct tests mock web/model I/O. `npm run verify:network` performs read-only checks and rechecks all 14 new receipts, including two expected rejections and both final cases, writing deployments/recall-v3-network-verification.json. Local operator scripts require the owner's unlocked OS-keychain account, remain outside the application bundle, and save submitted IDs to resume without resubmitting.
+The shipping run used the existing parent-directory environment; exact commands and results are in [release verification](docs/RELEASE_VERIFICATION.md) and the [ReleaseGate proof report](docs/RELEASE_GATE_V1_PROOF.md). Direct tests mock web/model I/O. `npm run verify:network` performs SDK-only reads of the accepted v3 and ReleaseGate deployments. Its legacy full receipt audit and all scripted test keys stay under the gitignored `.data/` directory; the tracked ReleaseGate verification snapshot contains only safe checks and final readbacks. The live ReleaseGate proof runner funds generated test keys with the StudioNet faucet and saves each transaction hash before polling so a run can resume without resubmitting.
 
 ## Mechanism
 

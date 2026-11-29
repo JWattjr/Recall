@@ -1,4 +1,5 @@
 import historical from "@/data/historical.json";
+import releaseDesk from "@/data/release-desk.json";
 import type { Case, Source, Decision, Notice } from "./model";
 export const CONTRACT = historical.contract_address as `0x${string}`;
 export const CHAIN_ID = 61999;
@@ -7,6 +8,9 @@ export const REPOSITORY =
   "https://github.com/JWattjr/Recall";
 export const SOURCE_COMMIT = historical.project.source_commit;
 export const CODE_SHA256 = historical.source_sha256;
+export const RELEASE_GATE = releaseDesk.releaseGateAddress as `0x${string}`;
+export const RELEASE_GATE_REGISTRY = releaseDesk.registryAddress as `0x${string}`;
+export const RELEASE_FEATURED_INSTRUCTIONS = releaseDesk.featuredInstructionIds;
 export const caseManifest = {
   sourceIds: [
     "report-a",

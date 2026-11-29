@@ -2,9 +2,11 @@
 import json
 import re
 from pathlib import Path
+import sys
 from types import SimpleNamespace
 import pytest
 from test_registry import deploy, llm, URL_A
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.evidence_preflight import contract_helpers
 
 FIXTURES = Path(__file__).parent / "fixtures/europe-pmc"

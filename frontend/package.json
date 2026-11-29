@@ -8,12 +8,15 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "verify:network": "node scripts/verify-network.mjs"
+    "verify:network": "node scripts/snapshot-release-gate.mjs && node scripts/verify-network.mjs",
+    "proof:report": "node scripts/snapshot-release-gate.mjs && node scripts/render-release-gate-proof.mjs",
+    "check:submission-links": "node scripts/check-submission-links.mjs",
+    "proof:release-gate": "tsx scripts/release-gate-live.mts"
   },
   "dependencies": {
     "@fontsource/manrope": "5.3.0",
     "@fontsource/newsreader": "5.3.0",
-    "genlayer-js": "1.1.8",
+    "genlayer-js": "2.0.0",
     "lucide-react": "0.577.0",
     "next": "16.3.8",
     "react": "19.2.4",

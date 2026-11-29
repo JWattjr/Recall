@@ -1,40 +1,112 @@
 {
   "contributionType": "Projects",
+  "title": "Recall ReleaseGate Milestone V1",
   "projectName": "Recall",
   "primaryTagSuggestion": "Governance",
-  "oneLiner": "When evidence is corrected or retracted, GenLayer validators judge the notice and Recall blocks every decision that depended on it until its owner reviews it.",
-  "description": "Recall extends the accepted Evidence Retraction Registry with an evidence workspace. GenLayer validators independently judge authentic corrections and retractions. Versioned evidence blocks dependent decisions while unrelated branches stay active. Per-registrant quotas (12 sources/24 decisions), global ceilings (256/512), authorized reporters, two UNCERTAIN results per version and 16 notices per source apply before consensus. Frozen exact hosts and DOI/PMID matches bind notices to sources. Europe PMC JSON is canonicalized; transient HTTP failures retry once. A 72-hour registrant contest preserves history; overturns remove only their blockers and preserve later owner reviews. Confirmed retractions accept only publisher reversal. Finalized StudioNet proofs cover correction/retraction, owner recovery and host/caller rejection. Contest/reversal is direct-test-only. StudioNet is simulation; host/identifier checks are not publisher signatures.",
+  "oneLiner": "ReleaseGate checks current Recall decisions before a synthetic grant tranche can be claimed.",
+  "description": "New since the accepted registry: Recall adds ReleaseGate and a live-read Release Desk. ReleaseGate is a separately deployed StudioNet consumer that binds each synthetic tranche instruction to its owner, recipient, decision version, and unique grant/tranche pair, then rechecks Recall at claim time. Blocked, stale, replaced, duplicate, and consumed instructions cannot release. The accepted registry remains in place. Finalized live proof covers an authentic material correction and retraction, preserved completed claims, and preflighted host/caller rejections. Two live correction-case owner reviews returned UNCERTAIN and left the grant blocked; successful SUPPORTED recovery is shown only on a labeled deterministic fixture. ReleaseGate stores instructions and never holds or transfers funds. Grants and participants are synthetic; StudioNet is a hosted simulator. Host and identifier checks do not authenticate publisher signatures.",
   "howTo": [
     {
-      "heading": "Explore both recorded cases",
-      "instruction": "Open Recorded case. Use Retraction and Material correction to inspect the clinical study and genetic testing study. Each snapshot shows direct and downstream authorizations blocked while the independent branch stays active. No wallet is needed."
+      "heading": "Open the Release Desk",
+      "instruction": "Visit https://recall-genlayer.vercel.app/release-desk. Confirm StudioNet 61999 and inspect the five finalized instruction reads, current Recall decision state, and eligibility previews. No wallet is needed to read."
     },
     {
-      "heading": "Inspect the proof",
-      "instruction": "Open Proof & history. Check both consequential findings, exact citations, identifier/host checks and digests. Inspect FINALIZED success plus the two expected ERROR/rollback receipts for a look-alike host and unauthorized caller."
+      "heading": "Verify the contracts",
+      "instruction": "Open the ReleaseGate GenLayer Explorer Contract evidence row. Confirm it is on StudioNet and that get_registry_address points to the accepted Recall registry. The other Explorer contract rows are separately labeled fixture deployments."
     },
     {
-      "heading": "Check live state",
-      "instruction": "Switch to Live network. Evidence review (decision-a) is ACTIVE v2, SUPPORTED after owner reassessment. Downstream authorization (decision-b), correction-parent-doi and correction-child-doi remain blocked at v1."
+      "heading": "Inspect authentic notices",
+      "instruction": "Open the proof report. Follow the Europe PMC correction and retraction references, then inspect their finalized StudioNet transactions, source/decision snapshots, preserved pre-notice claim, and rejected post-notice claims."
     },
     {
-      "heading": "Verify or try it yourself",
-      "instruction": "In Evidence workspace, inspect the identifier/allowed-host registration inputs and Submit notice controls. Registrants may authorize/revoke reporters, reset uncertainty and contest once within 72 hours. Follow the README to run npm run verify:network read-only. Contest/reversal has direct-test proof only."
+      "heading": "Separate live and fixture outcomes",
+      "instruction": "The live correction source is CORRECTED v2; its dependent decisions remain blocked after two UNCERTAIN owner reviews. The successful SUPPORTED parent recovery and replacement claim use only the clearly labeled deterministic fixture contracts."
+    },
+    {
+      "heading": "Review code and verification",
+      "instruction": "Inspect contracts/release_gate.py, the direct tests, sanitized proof snapshot, and read-only network verification. ReleaseGate stores non-monetary instructions only; it does not transfer funds."
     }
   ],
-  "expectedOutcome": "Recorded cases show retraction and material correction: each source advances to v2, both dependents block and the independent branch stays active. Live network shows owner recovery: parent ACTIVE v2, child blocked. Proof includes FINALIZED success and two expected host/caller rollbacks with unchanged state. Inspect source quotas, identifier, hosts, reporters and notice counts; registrants can manage reporters/reset uncertainty and contest within 72 hours. Overturn/reversal is direct-test-only.",
-  "website": "https://recall-genlayer.vercel.app",
+  "expectedOutcome": "Release Desk reads show the correction and retraction cases blocking their dependent instructions while preserving completed claims and the unrelated branch. Live correction owner reviews remain UNCERTAIN; only the separate fixture reaches SUPPORTED and claims a v2 replacement. Host and caller attacks are rejected. ReleaseGate never holds or transfers funds.",
+  "website": "https://recall-genlayer.vercel.app/release-desk",
   "github": "https://github.com/JWattjr/Recall",
   "contractLinks": [
-    "https://explorer-studio.genlayer.com/address/0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05"
+    "https://explorer-studio.genlayer.com/address/0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5",
+    "https://explorer-studio.genlayer.com/address/0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05",
+    "https://explorer-studio.genlayer.com/address/0x45A9E0b3e22dc496804D16B9245b033427B222f9",
+    "https://explorer-studio.genlayer.com/address/0xd766EBd2E18DACc582CfE28b39e448dC6A85624B"
   ],
   "demoVideo": "",
   "evidence": [
-    "https://github.com/JWattjr/Recall",
-    "https://github.com/JWattjr/Recall/blob/main/docs/PROOF_MANIFEST.md",
-    "https://github.com/JWattjr/Recall/blob/main/deployments/recall-v3-release.json",
-    "https://github.com/JWattjr/Recall/blob/main/docs/RELEASE_VERIFICATION.md",
-    "https://github.com/JWattjr/Recall/blob/main/tests/test_steward_protections.py",
-    "https://github.com/JWattjr/Recall/blob/main/docs/submission/STEWARD_RESPONSE.md"
+    {
+      "type": "Website",
+      "label": "Recall Release Desk",
+      "url": "https://recall-genlayer.vercel.app/release-desk"
+    },
+    {
+      "type": "GenLayer Explorer Contract",
+      "label": "ReleaseGate V1 · StudioNet 61999",
+      "url": "https://explorer-studio.genlayer.com/address/0xe44F910eB995AF73A8CB01B21687bcCeE531c0F5"
+    },
+    {
+      "type": "GenLayer Explorer Contract",
+      "label": "Accepted Recall registry · StudioNet 61999",
+      "url": "https://explorer-studio.genlayer.com/address/0x790b3faD72076e1A5A3eA3C1FE84FfA09435aB05"
+    },
+    {
+      "type": "GenLayer Explorer Contract",
+      "label": "Fixture ReleaseGate · deterministic fixture only",
+      "url": "https://explorer-studio.genlayer.com/address/0x45A9E0b3e22dc496804D16B9245b033427B222f9"
+    },
+    {
+      "type": "GenLayer Explorer Contract",
+      "label": "Fixture registry · deterministic fixture only",
+      "url": "https://explorer-studio.genlayer.com/address/0xd766EBd2E18DACc582CfE28b39e448dC6A85624B"
+    },
+    {
+      "type": "GenLayer Explorer Transaction",
+      "label": "Authentic material-correction notice · finalized",
+      "url": "https://explorer-studio.genlayer.com/tx/0x605c3760dfd0c048a3f8c85f24743ad6f1af5e6c956be2a4cce62275a2e961e3"
+    },
+    {
+      "type": "GenLayer Explorer Transaction",
+      "label": "Authentic retraction notice · finalized",
+      "url": "https://explorer-studio.genlayer.com/tx/0x784e44e1a65d561903a8020e384f37085da465ad53585b6fcee7bea2f6ba9999"
+    },
+    {
+      "type": "GitHub Repository",
+      "label": "JWattjr/Recall",
+      "url": "https://github.com/JWattjr/Recall"
+    },
+    {
+      "type": "GitHub File",
+      "label": "ReleaseGate source",
+      "url": "https://github.com/JWattjr/Recall/blob/main/contracts/release_gate.py"
+    },
+    {
+      "type": "GitHub File",
+      "label": "ReleaseGate proof report",
+      "url": "https://github.com/JWattjr/Recall/blob/main/docs/RELEASE_GATE_V1_PROOF.md"
+    },
+    {
+      "type": "GitHub File",
+      "label": "Sanitized ReleaseGate proof snapshot",
+      "url": "https://github.com/JWattjr/Recall/blob/main/deployments/release-gate-v1-proof.json"
+    },
+    {
+      "type": "GitHub File",
+      "label": "Paced read-only network verification",
+      "url": "https://github.com/JWattjr/Recall/blob/main/deployments/release-gate-v1-network-verification.json"
+    },
+    {
+      "type": "GitHub File",
+      "label": "ReleaseGate direct tests",
+      "url": "https://github.com/JWattjr/Recall/blob/main/tests/test_release_gate.py"
+    },
+    {
+      "type": "GitHub File",
+      "label": "Steward response",
+      "url": "https://github.com/JWattjr/Recall/blob/main/docs/submission/STEWARD_RESPONSE.md"
+    }
   ]
 }
